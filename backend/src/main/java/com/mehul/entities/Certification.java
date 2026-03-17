@@ -1,0 +1,38 @@
+package com.mehul.entities;
+
+import java.time.LocalDate;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PastOrPresent;
+import lombok.Data;
+
+@Entity
+@Data
+public class Certification {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @ManyToOne
+    @JoinColumn(name = "profile_id", nullable = false)
+    @JsonIgnoreProperties("certifications") 
+    private JobSeekerProfile jobSeekerProfile;
+
+    @NotBlank
+    private String name;
+
+    @NotBlank
+    private String issuedBy;
+
+    @PastOrPresent
+    private LocalDate issueDate;
+}

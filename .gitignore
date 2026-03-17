@@ -1,0 +1,20 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment files
+.env
+
+# IDE files
+.vscode/
+.idea/
+
+# Backend build
+backend/target/
+
+# Frontend build
+frontend/build/
+frontend/node_modules/
